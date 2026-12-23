@@ -52,9 +52,9 @@
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', 'Newsreader', Georgia, serif;
-  --font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'DM Sans', 'DM Sans Fallback', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-montserrat: 'DM Sans', sans-serif;
-  --font-ui: 'DM Sans', sans-serif;
+  --font-ui: 'DM Sans', 'DM Sans Fallback', sans-serif;
   --font-heading: var(--font-serif);
 
   /* Transitions & Shadows */
@@ -88,132 +88,6 @@ body {
   line-height: 1.7;
   overflow-x: clip;
   transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-/* ==================== FIXED FLOATING CALL BUTTON ==================== */
-.floating-call-widget {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  z-index: 9000;
-  transform: translateZ(0);
-}
-
-.floating-call-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: var(--bronze);
-  color: var(--on-bronze);
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 0.98rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: 50px;
-  text-decoration: none;
-  box-shadow: 0 10px 25px rgba(46, 42, 39, 0.25);
-  border: 1px solid rgba(251, 246, 239, 0.25);
-  transition: var(--transition);
-  animation: floatCallPulse 3.5s infinite;
-}
-
-.floating-call-btn iconify-icon {
-  font-size: 1.35rem;
-  color: var(--on-bronze);
-}
-
-.floating-call-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-  background: var(--bronze-hover);
-  color: var(--on-bronze);
-  box-shadow: 0 14px 30px rgba(46, 42, 39, 0.35);
-}
-
-@keyframes floatCallPulse {
-  0% { box-shadow: 0 10px 25px rgba(161, 134, 103, 0.35), 0 0 0 0 rgba(161, 134, 103, 0.35); }
-  70% { box-shadow: 0 10px 25px rgba(161, 134, 103, 0.35), 0 0 0 14px rgba(161, 134, 103, 0); }
-  100% { box-shadow: 0 10px 25px rgba(161, 134, 103, 0.35), 0 0 0 0 rgba(161, 134, 103, 0); }
-}
-
-/* ==================== FIXED FLOATING LOCATION BUTTON ==================== */
-.floating-location-widget {
-  position: fixed;
-  bottom: 25px;
-  left: 25px;
-  z-index: 9000;
-  transform: translateZ(0);
-}
-
-.floating-location-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: var(--ivory);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  padding: 0.45rem 1.4rem 0.45rem 0.5rem;
-  border-radius: 50px;
-  text-decoration: none;
-  box-shadow: 0 10px 25px rgba(46, 42, 39, 0.08);
-  border: 1px solid var(--ivory-line);
-  transition: var(--transition);
-  animation: floatLocationPulse 3.5s infinite;
-}
-
-.floating-location-btn:hover {
-  border-color: var(--bronze);
-  transform: translateY(-2px);
-}
-
-.location-pin-img {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--bg-elevated);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(32, 28, 23, 0.08);
-  padding: 4px;
-}
-
-.location-pin-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-
-.location-btn-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  line-height: 1.2;
-}
-
-.location-title {
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--ink);
-  letter-spacing: -0.2px;
-}
-
-.location-subtitle {
-  display: none;
-}
-
-.floating-location-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-  background: var(--bg-elevated);
-  box-shadow: 0 14px 30px rgba(169, 129, 63, 0.25), 0 0 0 5px rgba(169, 129, 63, 0.2);
-}
-
-@keyframes floatLocationPulse {
-  0% { box-shadow: 0 10px 25px rgba(32, 28, 23, 0.08), 0 0 0 0 rgba(169, 129, 63, 0.35); }
-  70% { box-shadow: 0 10px 25px rgba(32, 28, 23, 0.08), 0 0 0 14px rgba(169, 129, 63, 0); }
-  100% { box-shadow: 0 10px 25px rgba(32, 28, 23, 0.08), 0 0 0 0 rgba(169, 129, 63, 0); }
 }
 
 /* Custom Scrollbar */
@@ -462,9 +336,6 @@ body {
 .btn-outline:hover {
   border-color: var(--bronze);
   color: var(--ink);
-  background: var(--bg-elevated);
-  transform: translateY(-2px);
-}
   background: var(--bg-elevated);
   transform: translateY(-2px);
 }
@@ -1228,24 +1099,11 @@ body {
   transition: all 0.3s ease;
 }
 
-.spec-icon.service-circle .service-icon {
-  width: 34px;
-  height: 34px;
-  color: #484441;
-  stroke: #484441;
-  transition: color 0.25s ease, stroke 0.25s ease;
-}
-
 .spec-card:hover .spec-icon.service-circle {
   border-color: var(--bronze);
   background: rgba(161, 134, 103, 0.08);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(161, 134, 103, 0.16);
-}
-
-.spec-card:hover .spec-icon.service-circle .service-icon {
-  color: var(--bronze);
-  stroke: var(--bronze);
 }
 
 .spec-card:hover .spec-icon {
@@ -1256,7 +1114,7 @@ body {
   box-shadow: 0 6px 18px rgba(161, 134, 103, 0.28);
 }
 
-.spec-card h3 {
+.spec-card h2 {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.55rem;
   font-weight: 500;
@@ -1266,7 +1124,7 @@ body {
   transition: color 0.3s ease;
 }
 
-.spec-card:hover h3 {
+.spec-card:hover h2 {
   color: var(--bronze);
 }
 
@@ -1333,7 +1191,7 @@ body {
     padding: 2.2rem 1.35rem 2rem;
     min-height: 520px;
   }
-  .spec-card h3 {
+  .spec-card h2 {
     font-size: 1.3rem;
   }
   .spec-features li {
@@ -1524,7 +1382,7 @@ body {
   margin-bottom: 0.7rem;
 }
 
-.clinic-feat-item h4 {
+.clinic-feat-item h3 {
   font-family: var(--font-sans);
   font-size: 1.08rem;
   font-weight: 700;
@@ -1874,10 +1732,7 @@ body {
     gap: 2.5rem;
   }
 
-  footer.footer, .footer {
-    padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px)) !important;
-    isolation: isolate;
-  }
+  footer.footer, .footer { isolation: isolate; }
 }
 
 @media (max-width: 768px) {
@@ -1956,7 +1811,6 @@ body {
   }
 
 
-
   /* Mobile Spec Cards: clean, concise, with direct prominent action button */
   .specs-grid {
     grid-template-columns: 1fr;
@@ -1969,7 +1823,7 @@ body {
     min-height: auto;
   }
 
-  .spec-card h3 {
+  .spec-card h2 {
     font-size: 1.3rem;
     margin-bottom: 0.5rem;
   }
@@ -2271,95 +2125,6 @@ body {
     transform: scale(0.92);
   }
 
-  /* Compact Circular Floating Action Buttons on Mobile (Enlarged for High Visibility & Touch Comfort) */
-  .floating-call-widget {
-    position: fixed;
-    bottom: max(24px, env(safe-area-inset-bottom, 24px));
-    right: max(18px, env(safe-area-inset-right, 18px));
-    z-index: 9999;
-  }
-
-  .floating-call-btn {
-    width: 66px;
-    height: 66px;
-    min-width: 66px;
-    min-height: 66px;
-    padding: 0;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bronze);
-    border: 1.5px solid rgba(251, 246, 239, 0.3);
-    box-shadow: 0 12px 32px rgba(46, 42, 39, 0.4);
-    text-decoration: none;
-    animation: none !important;
-    -webkit-animation: none !important;
-  }
-
-  .floating-call-btn span {
-    display: none !important;
-  }
-
-  .floating-call-btn iconify-icon {
-    font-size: 1.95rem;
-    color: var(--on-bronze);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .floating-location-widget {
-    position: fixed;
-    bottom: max(24px, env(safe-area-inset-bottom, 24px));
-    left: max(18px, env(safe-area-inset-left, 18px));
-    z-index: 9999;
-  }
-
-  .floating-location-btn {
-    width: 58px;
-    height: 58px;
-    min-width: 58px;
-    min-height: 58px;
-    padding: 0;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ivory) !important;
-    border: 1px solid var(--ivory-line) !important;
-    box-shadow: 0 10px 25px rgba(46, 42, 39, 0.08) !important;
-    text-decoration: none;
-    animation: floatLocationPulse 3.5s infinite !important;
-    -webkit-animation: floatLocationPulse 3.5s infinite !important;
-  }
-
-  .floating-location-btn .location-btn-text,
-  .floating-location-btn span.location-title,
-  .floating-location-btn span.location-subtitle {
-    display: none !important;
-  }
-
-  .location-pin-img {
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: 50% !important;
-    background: var(--bg-elevated) !important;
-    padding: 4px !important;
-    box-shadow: 0 2px 6px rgba(32, 28, 23, 0.08) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: hidden !important;
-  }
-
-  .location-pin-img img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    display: block !important;
-  }
-
   .ba-slider {
     height: 300px;
   }
@@ -2413,11 +2178,6 @@ body {
     width: 38px;
     height: 38px;
     min-width: 38px;
-  }
-
-  .service-process-list li .service-process-circle .service-icon {
-    width: 20px;
-    height: 20px;
   }
 
   .sidebar-card {
@@ -2570,14 +2330,6 @@ body {
   transition: all 0.25s ease;
 }
 
-.service-process-list li .service-process-circle .service-icon {
-  width: 22px;
-  height: 22px;
-  color: var(--bronze);
-  stroke: var(--bronze);
-  transition: color 0.25s ease, stroke 0.25s ease;
-}
-
 .service-process-list li:hover .service-process-circle {
   border-color: var(--bronze);
   background: rgba(161, 134, 103, 0.08);
@@ -2624,7 +2376,8 @@ body {
   border: 1.5px solid var(--bronze);
 }
 
-.sidebar-doctor-info h4 {
+.sidebar-card .sidebar-doctor-name {
+  margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 600;
@@ -2753,37 +2506,11 @@ body {
   flex-shrink: 0;
 }
 
-.related-card .related-icon .service-icon {
-  width: 28px;
-  height: 28px;
-  color: #484441;
-  stroke: #484441;
-  transition: color 0.25s ease, stroke 0.25s ease;
-}
-
 .related-card:hover .related-icon {
   background: rgba(161, 134, 103, 0.08);
   border-color: var(--bronze);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(161, 134, 103, 0.16);
-}
-
-.related-card:hover .related-icon .service-icon {
-  color: var(--bronze);
-  stroke: var(--bronze);
-}
-
-.related-card h4 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 500;
-  color: var(--ink);
-  margin-bottom: 0.6rem;
-  transition: color 0.3s ease;
-}
-
-.related-card:hover h4 {
-  color: var(--bronze);
 }
 
 .related-card p {
@@ -2839,9 +2566,7 @@ body.menu-lock {
   touch-action: none;
 }
 
-html.menu-lock .floating-back-widget,
-html.menu-lock .floating-call-widget,
-html.menu-lock .floating-location-widget {
+html.menu-lock .floating-back-widget {
   opacity: 0 !important;
   pointer-events: none !important;
   transition: opacity 0.2s ease;
@@ -3465,7 +3190,6 @@ body.landing-page .landing-navbar {
 }
 
 
-
 /* Full-Screen Espresso Overlay Menu */
 .landing-menu-overlay {
   position: fixed;
@@ -3980,14 +3704,6 @@ body.landing-page .service-circle {
   transition: border-color 0.2s ease;
 }
 
-body.landing-page .service-icon {
-  width: 34px;
-  height: 34px;
-  color: #484441;
-  stroke: #484441;
-  transition: color 0.2s ease, stroke 0.2s ease;
-}
-
 body.landing-page .service-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 21px;
@@ -4016,11 +3732,6 @@ body.landing-page .service-divider {
 /* Service Item Hover State: Only circle border & icon change color to bronze */
 body.landing-page .service-item:hover .service-circle {
   border-color: var(--bronze);
-}
-
-body.landing-page .service-item:hover .service-icon {
-  color: var(--bronze);
-  stroke: var(--bronze);
 }
 
 /* -------------------- 4. DOCTOR PROFILE & CONTACT SECTIONS -------------------- */
@@ -4348,13 +4059,6 @@ body.landing-page .contact-card {
     transition: border-color 0.2s ease !important;
   }
 
-  body.landing-page .service-icon {
-    width: 30px !important;
-    height: 30px !important;
-    color: #484441 !important;
-    stroke: #484441 !important;
-  }
-
   body.landing-page .service-title {
     font-family: 'Cormorant Garamond', Georgia, serif !important;
     font-size: 20px !important;
@@ -4592,8 +4296,6 @@ body.landing-page .contact-card {
 }
 
 
-
-
 /* ==============================================================================
    2026-11 FIX PASS
    ============================================================================== */
@@ -4604,12 +4306,6 @@ body.landing-page .contact-card {
 }
 @media (max-width: 1100px) {
   .landing-nav-links { display: none !important; }
-}
-
-/* Mobile: leave room under the footer so the floating Call / Maps buttons
-   never cover the last lines of the page */
-@media (max-width: 767px) {
-  footer.footer { padding-bottom: 120px !important; }
 }
 
 /* The logo subtitle ("Prosthodontics & Implants") is longer than the old
@@ -4713,8 +4409,6 @@ body.landing-page .contact-card {
 }
 
 /* Treatment cards using iconify icons and h3 headings */
-.related-card .related-icon .treatment-icon { font-size: 26px; color: #484441; transition: color 0.25s ease; }
-.related-card:hover .related-icon .treatment-icon { color: var(--bronze); }
 .related-card h3 {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.35rem; font-weight: 500; color: var(--ink);
@@ -4791,3 +4485,445 @@ body.landing-page .contact-card {
   .treatments-az { columns: 1; }
   .treatments-list-card { padding: 1.6rem 1.25rem; }
 }
+
+/* ==============================================================================
+   2026-12 POLISH PASS: alignment, spacing and footer length
+   Same design and content. This block stays last in the file: several phone rules
+   further up sit before the base rule they were meant to override, so they never
+   applied. They are set again here.
+   ============================================================================== */
+
+/* ---- Shared details ---- */
+h1, h2, h3 { text-wrap: balance; }
+.hero-subtitle { text-wrap: balance; }
+.care-lead,
+.treatments-intro p { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+a.btn[href^="tel:"] { white-space: nowrap; }
+
+/* Hold each icon's space until it has loaded, so text beside it does not jump */
+iconify-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* <source> inside a flex row took up an empty slot and pushed the photo sideways */
+picture > source { display: none; }
+
+/* Small section labels: inner pages now match the homepage style */
+.eyebrow-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.services-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.eyebrow-hairline {
+  width: 40px;
+  height: 1px;
+  margin-top: 8px;
+  background: rgba(46, 42, 39, 0.35);
+}
+.about-hero-content .eyebrow-container,
+.about-grid .eyebrow-container,
+.why-grid .eyebrow-container,
+.clinic-grid .eyebrow-container,
+.service-main-content .eyebrow-container { align-items: flex-start; }
+.about-hero-content .eyebrow-container,
+.about-grid .eyebrow-container,
+.why-grid .eyebrow-container,
+.clinic-grid .eyebrow-container { margin-bottom: 1rem; }
+
+/* Headings: one weight and one spacing on every page */
+.section-heading { font-weight: 500; letter-spacing: -0.01em; }
+.subpage-hero .hero-title,
+.about-hero .hero-title {
+  letter-spacing: -0.01em;
+  word-spacing: normal;
+  text-shadow: none;
+}
+.subpage-hero .hero-subtitle,
+.about-hero .hero-subtitle { text-shadow: none; }
+.faq-section h2,
+.faq-section h3 { line-height: 1.25; }
+
+/* ---- Page tops: Back button and title sit at the same height on every page ---- */
+.about-hero { padding-top: 140px; }
+
+/* ---- Specialisations page ---- */
+.specs-hero-content,
+.specs-hero-content .hero-title,
+.specs-hero-content .hero-subtitle { text-align: center; }
+.specs-hero-content { align-items: center; }
+#specialisations.section-padding { padding-top: 3.5rem !important; }
+.container-specs { width: 100%; max-width: 1320px; }
+@media (min-width: 1025px) {
+  .specs-grid { gap: 1.1rem; }
+  .spec-card { padding: 2.4rem 1.35rem 2rem; }
+  .spec-card h2 { font-size: 1.45rem; }
+}
+
+@media (min-width: 1360px) {
+  .spec-link { letter-spacing: 0.04em; white-space: nowrap; }
+}
+
+/* ---- Homepage: all five specialisations start on the same line ---- */
+@media (min-width: 1121px) {
+  body.landing-page .services-columns { align-items: flex-start; }
+}
+@media (min-width: 768px) and (max-width: 1120px) {
+  body.landing-page .services-columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.5rem 1.5rem;
+  }
+  body.landing-page .service-item { flex: 0 0 calc((100% - 3rem) / 3); }
+}
+
+/* ---- Homepage: map ends level with the contact cards ---- */
+@media (min-width: 1025px) {
+  body.landing-page .contact-grid { align-items: stretch; }
+  body.landing-page .contact-grid > div:last-child iframe { height: 100%; }
+}
+
+/* ---- Card rows: no single card left alone on the last line ---- */
+.related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 1080px) {
+  .treatments-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .treatments-grid > .related-card { grid-column: span 2; }
+  .treatments-grid > .related-card:first-child:nth-last-child(2),
+  .treatments-grid > .related-card:first-child:nth-last-child(2) ~ .related-card,
+  .treatments-grid > .related-card:nth-child(4):nth-last-child(2),
+  .treatments-grid > .related-card:nth-child(5):last-child { grid-column: span 3; }
+}
+@media (max-width: 1079px) {
+  .related-grid,
+  .treatments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treatments-grid > .related-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .specs-grid > .spec-card { min-height: 0; padding: 2.2rem 1.85rem 1.9rem; }
+  .specs-grid > .spec-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---- Footer ---- */
+.footer .landing-brand { margin: 0 0 0 -6px !important; }
+.footer .brand-line-2 { letter-spacing: 0.1em; white-space: nowrap; }
+.footer .footer-desc { margin-top: 1.25rem; }
+.footer .footer-doctor-card {
+  gap: 0.9rem;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+}
+.footer .footer-doctor-role { letter-spacing: 0.06em !important; }
+.footer .footer-col h4 {
+  margin-bottom: 1rem !important;
+  font-size: 1.2rem !important;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.footer .footer-links li { margin-bottom: 0.55rem; }
+.footer .clinic-address br { display: none; }
+
+@media (min-width: 1025px) {
+  .footer-grid { grid-template-columns: 1.75fr 1.15fr 1fr 1.45fr; gap: 2.75rem; }
+}
+
+/* Tablet: clinic on top, then the three lists side by side */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1.1fr 0.95fr 1.45fr; gap: 2.75rem 1.75rem; }
+  .footer-grid > .footer-col:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 3rem;
+    align-items: center;
+  }
+  .footer .footer-desc { grid-column: 1; max-width: 460px; margin-bottom: 0 !important; }
+  .footer .footer-doctor-card { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 768px) {
+  /* Page tops */
+  section.subpage-hero,
+  .about-hero { padding-top: 104px !important; padding-bottom: 2.75rem !important; }
+  .back-btn-wrapper { margin-top: 0; margin-bottom: 1.75rem; }
+  .services-eyebrow { letter-spacing: 0.18em; text-align: center; text-wrap: balance; }
+  .about-hero-content .eyebrow-container { align-items: center; }
+  .about-grid .services-eyebrow,
+  .why-grid .services-eyebrow,
+  .clinic-grid .services-eyebrow,
+  .service-main-content .services-eyebrow { text-align: left; }
+
+  /* Treatment, specialisation, FAQ and location pages: use the full phone width */
+  .service-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .service-main-content { padding: 1.9rem 1.25rem; border-radius: 18px; }
+  .service-main-content h2 { font-size: 1.6rem; margin-top: 2rem; margin-bottom: 0.8rem; }
+  .service-main-content p { font-size: 1rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .service-process-list { gap: 0.75rem; margin: 1.4rem 0 1.8rem; }
+  .service-process-list li { gap: 0.85rem; padding: 1rem 1.1rem; font-size: 0.95rem; }
+  .service-sidebar { gap: 1.25rem; }
+  .sidebar-card { padding: 1.6rem 1.25rem; border-radius: 18px; }
+  .faq-section { margin-top: 2.5rem; }
+  .faq-section h2,
+  .faq-section h3 { font-size: 1.7rem !important; }
+  .faq-list { gap: 0.75rem; margin-top: 1.4rem; }
+  .faq-question { padding: 1.05rem 1.1rem; font-size: 1rem; line-height: 1.4; }
+  .faq-answer { padding: 0 1.1rem 1.15rem; font-size: 0.95rem; }
+  .related-section { padding: 3.25rem 0; margin-top: 0; }
+
+  /* Card lists */
+  .related-grid,
+  .treatments-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .related-card { padding: 1.5rem 1.35rem; }
+  .related-card .related-icon { width: 52px; height: 52px; margin-bottom: 1rem; }
+  .related-card p { margin-bottom: 1rem; }
+  .treatments-group-title { margin-top: 2.75rem; }
+  .treatments-lists { gap: 1rem; margin-top: 2.75rem; }
+
+  /* About page cards */
+  .about-credentials { padding: 1.9rem 1.35rem !important; }
+
+  /* Homepage contact block lines up with the sections above it */
+  body.landing-page .contact-section { padding: 52px 20px; }
+
+  /* Address runs on naturally instead of breaking mid-line */
+  .clinic-address br { display: none; }
+  .clinic-address strong { display: block; }
+
+  /* Footer: lists in two columns, tighter gaps, everything still there */
+  .footer { padding-top: 44px !important; }
+  .footer-grid { gap: 1.9rem; margin-bottom: 0; }
+  .footer .brand-line-2 { font-size: 10px; letter-spacing: 0.06em; }
+  .footer .footer-desc { max-width: none; margin: 1rem 0 1.25rem !important; font-size: 0.9rem !important; line-height: 1.6 !important; }
+  .footer .footer-doctor-card { margin-top: 0; }
+  .footer .footer-col h4 { margin-bottom: 0.55rem !important; }
+  .footer .footer-links { columns: 2; column-gap: 8px; }
+  .footer .footer-links li { margin: 0; break-inside: avoid; }
+  .footer .footer-links a { display: block; padding: 7px 0; font-size: 0.82rem; line-height: 1.4; letter-spacing: -0.01em; }
+  .footer .footer-links a:hover { padding-left: 0; }
+  .footer .footer-col p { font-size: 0.9rem !important; }
+}
+@media (max-width: 380px) {
+  a.btn[href^="tel:"] { padding-left: 0.75rem !important; padding-right: 0.75rem !important; letter-spacing: 0.02em !important; }
+}
+@media (max-width: 340px) {
+  a.btn[href^="tel:"] { white-space: normal; }
+}
+
+/* ---- Phone status bar (the strip around the clock / Dynamic Island) ----
+   Safari on iOS 26+ ignores <meta name="theme-color">. It colours that strip from
+   an opaque, full-width fixed bar at the very top or, failing that, from the body
+   background. So on phones:
+   - homepage at the top: the body carries the colour of the hero photo's top edge
+     (every homepage section paints its own background, so it never shows elsewhere);
+   - any page once scrolled: the fixed dark header is fully opaque, so the strip
+     takes the header's colour. */
+@media (max-width: 768px) {
+  body.landing-page { background-color: #1F1C15; }
+  .landing-navbar.scrolled {
+    background: var(--espresso) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border-bottom: 0 !important;
+  }
+}
+
+/* ---- Deep links: land on the exact topic ----
+   Links such as /treatments/gum-treatment#deep-cleaning. The offset clears the fixed
+   header (84px) and the floating Back button below it. List items and sentences stop
+   lower, so the heading above them stays visible for context. A brief bronze tint
+   shows which item was opened, then fades. */
+.service-main-content [id],
+.about-page #leadership { scroll-margin-top: 164px; }
+.service-main-content li[id],
+.service-main-content p [id] { scroll-margin-top: max(164px, 30vh); }
+.about-page section[id] { scroll-margin-top: 92px; }
+
+.service-main-content h2:target,
+.service-main-content p [id]:target { animation: topic-text 2.6s ease; }
+.service-process-list li:target { animation: topic-card 2.6s ease; }
+.treatment-checklist li:target,
+#fluoride-and-sealants:target + li { animation: topic-line 2.6s ease; border-radius: 4px; }
+/* That link covers two list lines, so they read as one block */
+#fluoride-and-sealants:target { border-radius: 4px 4px 0 0; }
+#fluoride-and-sealants:target + li { border-radius: 0 0 4px 4px; }
+
+@keyframes topic-text { 0%, 50% { color: var(--bronze-hover, #8E7557); } }
+@keyframes topic-card { 0%, 50% { background-color: #E8E0D6; border-color: rgba(161, 134, 103, 0.45); } }
+@keyframes topic-line {
+  0%, 50% { background-color: #ECE5DD; box-shadow: 0 0 0 0.35rem #ECE5DD; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-main-content :target,
+  #fluoride-and-sealants:target + li { animation: none !important; }
+  .service-main-content li:target,
+  #fluoride-and-sealants:target + li,
+  .service-main-content p [id]:target { background-color: #ECE5DD; }
+}
+
+/* iPhones turn plain phone numbers into links; keep them in the site's bronze, not browser blue */
+.nowrap a[href^="tel:"] { color: var(--bronze); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Treatment icons ----
+   One set, drawn from the tooth in the logo: dark line = the tooth, bronze = the part
+   being treated. All twelve live in /assets/treatment-icons.svg. If that file changes,
+   raise its ?v= number on every page. */
+.treat-icon { display: block; width: 36px; height: 36px; flex-shrink: 0; overflow: visible; }
+.spec-icon .treat-icon,
+.related-icon .treat-icon,
+.service-circle .treat-icon,
+.service-process-circle .treat-icon { color: #484441; transition: color 0.25s ease; }
+.care-icon .treat-icon { width: 31px; height: 31px; }
+.spec-icon .treat-icon,
+body.landing-page .service-circle .treat-icon { width: 44px; height: 44px; }
+.service-process-circle .treat-icon { width: 28px; height: 28px; }
+@media (max-width: 767px) {
+  .care-icon .treat-icon { width: 27px; height: 27px; }
+  body.landing-page .service-circle .treat-icon { width: 38px; height: 38px; }
+}
+@media (hover: hover) {
+  .spec-card:hover .treat-icon,
+  .related-card:hover .treat-icon,
+  .service-item:hover .treat-icon,
+  .service-process-list li:hover .treat-icon { color: var(--bronze); }
+}
+
+/* ---- Header on smaller laptops: keep the logo on one line ----
+   Between 1101px and about 1340px the menu squeezed the logo onto two lines and touched
+   the call button. The full menu is always in the menu button. */
+.landing-brand { flex-shrink: 0; }
+.landing-brand .brand-wordmark { white-space: nowrap; }
+@media (max-width: 1380px) {
+  .landing-nav-links { gap: 22px; }
+  .landing-nav-links a { letter-spacing: 0.1em; }
+}
+@media (max-width: 1239px) { .landing-nav-links { display: none !important; } }
+
+/* ---- Call bar ----
+   "Get directions" and "Call now", fixed at the bottom. Inner pages show it from the
+   start. On the homepage it slides in as the first section's heading clears the bottom
+   (script.js, "CALL BAR"). --call-bar-h is its height and also the room kept under
+   the footer. Phones and tablets only: from 993px the fixed header has the call button. */
+:root { --call-bar-h: 71px; }
+.call-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--call-bar-h);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--espresso);
+  border-top: 1px solid rgba(243, 239, 236, 0.12);
+  font-family: 'DM Sans', sans-serif;
+}
+.call-bar-btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.14s ease, background-color 0.2s ease;
+}
+.call-bar-btn:active { transform: scale(0.98); }
+.call-bar-btn:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+.call-bar-btn svg {
+  width: 19px; height: 19px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+/* Google's own Maps logo (unaltered) on a small pearl disc */
+.call-bar-maps { display: grid; place-items: center; width: 25px; height: 25px; flex: none; border-radius: 50%; background: var(--bg-surface); }
+.call-bar-maps img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.call-bar-directions { flex: 0 0 auto; border: 1px solid rgba(243, 239, 236, 0.28); color: var(--ivory); font-weight: 500; }
+/* A deeper bronze than the other buttons, so the light label stays easy to read on the dark bar */
+.call-bar-call { flex: 1 1 0; background: #856C4E; color: var(--on-bronze); font-weight: 600; }
+.call-bar-number { display: none; }
+
+@media (hover: hover) {
+  .call-bar-directions:hover { background: rgba(243, 239, 236, 0.08); }
+  .call-bar-call:hover { background: #755E43; }
+}
+@media (max-width: 359px) {
+  .call-bar-btn { gap: 7px; padding: 0 12px; font-size: 0.94rem; }
+}
+@media (min-width: 600px) {
+  .call-bar-directions { flex: 1 1 0; }
+  .call-bar-number { display: inline; }
+}
+/* Phone held sideways: a slimmer bar, so there is still room to read */
+@media (max-height: 480px) {
+  :root { --call-bar-h: 57px; }
+  .call-bar { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .call-bar-btn { height: 44px; }
+}
+
+/* Homepage: hidden until the first section's heading has cleared the bottom of the screen */
+.landing-page .call-bar {
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.32s;
+}
+.landing-page .call-bar.is-in {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .call-bar, .landing-page .call-bar.is-in { transition: none; }
+}
+@media (scripting: none) {
+  .landing-page .call-bar { transform: none; visibility: visible; }
+}
+html.menu-lock .call-bar { visibility: hidden !important; }
+
+/* The last lines of the page, and anything reached by keyboard, always clear the bar */
+@media (max-width: 992px) {
+  html { scroll-padding-bottom: calc(var(--call-bar-h) + 12px); }
+  footer.footer { padding-bottom: calc(var(--call-bar-h) + 30px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (min-width: 993px) { .call-bar { display: none; } }
+@media print { .call-bar { display: none; } }
+
+/* ---- Small fixes from the December 2026 check ---- */
+/* Breadcrumb links: a taller tap area, same look */
+.breadcrumbs a { display: inline-block; padding: 6px 2px; margin: -6px -2px; }
+/* The longest call button ("Call Directly: ...") keeps its side padding on phones */
+@media (min-width: 381px) and (max-width: 430px) {
+  a.btn[href^="tel:"] { padding-left: 1rem !important; padding-right: 1rem !important; }
+}
+/* While the web fonts load, the stand-in fonts take up the same room as the real ones,
+   so headings do not wrap differently and then jump. Only seen for a moment. */
+@font-face {
+  font-family: Georgia;
+  src: local('Georgia');
+  size-adjust: 89.4%; ascent-override: 103%; descent-override: 32%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial');
+  size-adjust: 104.7%; ascent-override: 94.7%; descent-override: 29.6%; line-gap-override: 0%;
+}
+/* The floating Back button fades out over the footer links */
+.back-btn { transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, opacity 0.2s ease, visibility 0s; }
+.back-btn.is-floating.is-over-footer { opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, 0.2s; }

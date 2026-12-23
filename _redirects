@@ -1,0 +1,4 @@
+# Old copies of the site stay in the repo but should not open for visitors.
+/Deploy%20out/* / 301
+/index.backup / 301
+/index.backup.html / 301

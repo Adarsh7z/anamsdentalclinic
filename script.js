@@ -384,6 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!card) return;
       const isOpen = card.classList.contains('active');
       const parentList = card.closest('.faq-list');
+      const tappedAt = btn.getBoundingClientRect().top;
 
       // Close other cards in the same list
       if (parentList) {
@@ -410,6 +411,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const ans = card.querySelector('.faq-answer');
         if (ans) ans.style.display = 'block';
       }
+
+      // An answer closing further up pulls the page up: keep the tapped question where it was
+      const moved = btn.getBoundingClientRect().top - tappedAt;
+      if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
     });
   });
 
@@ -439,6 +444,12 @@ document.addEventListener('DOMContentLoaded', () => {
       landingHamburger.setAttribute('aria-expanded', String(open));
       document.documentElement.classList.toggle('menu-lock', open);
       document.body.classList.toggle('menu-lock', open);
+      landingMenuOverlay.setAttribute('aria-hidden', String(!open));
+      // While the menu is open, keyboard and screen readers stay inside it
+      Array.from(document.body.children).forEach(el => {
+        if (el !== landingMenuOverlay && !/^(SCRIPT|STYLE)$/.test(el.tagName)) el.inert = open;
+      });
+      if (open && menuCloseBtn) menuCloseBtn.focus({ preventScroll: true });
       if (!open) {
         closeAllAccordions();
       }
@@ -446,7 +457,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     landingHamburger.addEventListener('click', () => toggleOverlay(true));
     if (menuCloseBtn) {
-      menuCloseBtn.addEventListener('click', () => toggleOverlay(false));
+      menuCloseBtn.addEventListener('click', () => {
+        toggleOverlay(false);
+        landingHamburger.focus({ preventScroll: true });
+      });
     }
 
     // Accordion toggle events with single-open logic
@@ -888,8 +902,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('resize', updateMeasurements, { passive: true });
 
+    // The footer is all links, so the button steps aside once the footer reaches it
+    const pageFooter = document.querySelector('footer.footer');
+    const clearFooter = () => {
+      if (!pageFooter) return;
+      const navHeight = mainNav ? mainNav.offsetHeight : 84;
+      btn.classList.toggle('is-over-footer', pageFooter.getBoundingClientRect().top < navHeight + 66);
+    };
+    window.addEventListener('resize', clearFooter, { passive: true });
+
     // Instant scroll listener: guarantees 60/120fps sync and immediate return to resting at top
     window.addEventListener('scroll', () => {
+      clearFooter();
       if (window.scrollY < 20) {
         setFloating(false);
         return;
@@ -929,4 +953,67 @@ document.addEventListener('DOMContentLoaded', () => {
       setFloating(true);
     }
   });
+
+  /* ==================== CALL BAR (HOMEPAGE) ====================
+     The bar slides in as the "Every Dental Treatment, Under One Roof" heading clears the
+     bottom of the screen, so the opening photo stays clean. On a phone held sideways the
+     hero's own buttons can scroll away before that, and then the bar comes in at that point.
+     Inner pages show the bar from the start with CSS alone. */
+  (function revealCallBar() {
+    const bar = document.querySelector('.landing-page .call-bar');
+    const underHeading = document.querySelector('.care-lead');
+    const heroButtons = document.querySelector('.hero-ctas');
+    if (!bar) return;
+    if (!underHeading || !heroButtons || !('IntersectionObserver' in window)) { bar.classList.add('is-in'); return; }
+    let headingClear = false;
+    let buttonsGone = false;
+    const update = () => bar.classList.toggle('is-in', headingClear || buttonsGone);
+    // Each area watched has no end on one side, so one fast jump down the page still counts.
+    // The text under the heading reaches the line where the bar's top edge will be
+    new IntersectionObserver((entries) => {
+      headingClear = entries[entries.length - 1].isIntersecting;
+      update();
+    }, { rootMargin: `100000px 0px -${bar.offsetHeight}px 0px` }).observe(underHeading);
+    // The hero buttons pass under the header (84px)
+    new IntersectionObserver((entries) => {
+      buttonsGone = !entries[entries.length - 1].isIntersecting;
+      update();
+    }, { rootMargin: '-84px 0px 100000px 0px' }).observe(heroButtons);
+  })();
+
+  /* ==================== DEEP LINKS: LAND ON THE EXACT TOPIC ====================
+     A link such as /treatments/gum-treatment#deep-cleaning opens with that topic in
+     view. The browser jumps there first, but web fonts arriving later can push the
+     text, so the position is corrected once they are in, unless the visitor has
+     already moved. The distance below the header is scroll-margin-top in index.css. */
+  (function landOnTopic() {
+    const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    const isFreshVisit = !nav || nav.type === 'navigate'; // reload and Back keep the visitor's own position
+    let target = null;
+    if (isFreshVisit && window.location.hash.length > 1) {
+      try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (e) {}
+    }
+
+    let visitorMoved = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+      window.addEventListener(type, () => { visitorMoved = true; }, { once: true, passive: true });
+    });
+
+    function align() {
+      if (target && !visitorMoved) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      // Header and Back button react to scroll events; the browser's own jump can happen before they listen
+      window.dispatchEvent(new Event('scroll'));
+    }
+
+    align();
+    // Opening partway down the page: show the dark header at once instead of fading it in
+    if (navbar && window.scrollY > 30) {
+      navbar.style.transition = 'none';
+      navbar.classList.add('scrolled');
+      void navbar.offsetHeight;
+      navbar.style.transition = '';
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    if (document.readyState !== 'complete') window.addEventListener('load', align, { once: true });
+  })();
 });
