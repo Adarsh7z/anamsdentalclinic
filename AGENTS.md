@@ -29,6 +29,8 @@ Use these as the project's documented baseline. First inspect the current CSS va
   --ink-soft: #4A4541;
   --bronze: #A18667;
   --bronze-hover: #8E7557;
+  --bronze-text: #755E43;
+  --bronze-button: #856C4E;
   --on-bronze: #FBF6EF;
   --espresso: #11100C;
   --espresso-warm: #1E1810;
@@ -51,14 +53,20 @@ Avoid pure-white backgrounds where the established ivory surface is intended, br
 
 ## 3. Typography
 
-The established type pairing is:
+The established type pairing (changed on 24 December 2026 for easier reading) is:
 
-- **Cormorant Garamond** for display headings, section titles, and appropriate editorial/card titles.
-- **DM Sans** for body copy, navigation, buttons, labels, forms, and supporting information.
+- **Libre Caslon Text** for display headings, section titles, and appropriate editorial/card titles.
+- **Radio Canada** for body copy, navigation, buttons, labels, forms, and supporting information.
 
-Use the actual font files, imports, weights, and CSS configuration already present in the project where possible. Do not introduce duplicate font imports or unnecessary font weights. Preserve a clear type hierarchy, readable sizes, appropriate line height, and restrained letter spacing.
+Both are stored in `assets/fonts/` under the SIL Open Font Licence. Nothing loads from Google Fonts. The Caslon files are scaled to 87% inside (`fit87` in the file name) so the existing heading sizes keep their line lengths. Do not replace them with the Google version.
 
-Do not introduce an unrelated font family for a new component unless the user specifically requests it.
+- Always use `var(--font-serif)` or `var(--font-sans)`. Never write a font name in a page or a component.
+- On phones (767px and under), reading text is 16.5px, page titles stay near 34px, section headings stay at 28px or less, and inner page tops are left-aligned. Do not make phone text larger than this.
+- Reading text is 16px or more. Card text is 15px or more. Small capital labels are 12px or more. Do not use weights under 400 for text.
+- Words on ivory or pearl use `--bronze-text`, and buttons use `--bronze-button`. Plain `--bronze` is only for icons, lines, and text on the dark areas. Text needs a contrast of at least 4.5:1.
+- If a font file changes, give it a new file name, update the preload links in every page, and recalculate the stand-in font values at the top of `index.css`.
+
+Preserve a clear type hierarchy, appropriate line height, and restrained letter spacing. Do not introduce another font family for a new component unless the user specifically requests it.
 
 ## 4. Consistency without repetition
 

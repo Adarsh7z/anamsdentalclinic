@@ -53,8 +53,8 @@
     '.welcome-icon-mask{padding:4px 16px;margin:-4px -16px}' +
     '.welcome-line{display:block;line-height:1.08;transform:translate3d(0,120%,0);opacity:0;will-change:transform,opacity}' +
     '.welcome-tooth-icon{width:clamp(42px,12vw,52px);height:clamp(48px,14vw,60px);display:block;margin:0 auto clamp(.85rem,2.2vh,1.35rem);filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}' +
-    '.welcome-eyebrow{font-family:"DM Sans",sans-serif;font-weight:300;font-size:clamp(.95rem,3.8vw,1.15rem);letter-spacing:.12em;color:rgba(243,239,236,.72);margin-bottom:.45rem}' +
-    '.welcome-name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#FFF;font-size:clamp(1.85rem,8.2vw,2.85rem);line-height:1.08}';
+    '.welcome-eyebrow{font-family:"Radio Canada",sans-serif;font-weight:400;font-size:clamp(.95rem,3.8vw,1.15rem);letter-spacing:.12em;color:rgba(243,239,236,.72);margin-bottom:.45rem}' +
+    '.welcome-name{font-family:"Libre Caslon Site",Georgia,serif;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#FFF;font-size:clamp(1.85rem,8.2vw,2.85rem);line-height:1.08}';
 
   const styleEl = document.createElement('style');
   styleEl.id = 'welcome-styles';
@@ -115,7 +115,7 @@
   // 4. Waiting & Timeline
   function waitForFont() {
     return (document.fonts && document.fonts.load)
-      ? Promise.race([document.fonts.load('500 1rem "Cormorant Garamond"'), new Promise((r) => setTimeout(r, FONT_WAIT_MS))])
+      ? Promise.race([document.fonts.load('500 1rem "Libre Caslon Site"'), new Promise((r) => setTimeout(r, FONT_WAIT_MS))])
       : Promise.resolve();
   }
 

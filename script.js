@@ -955,25 +955,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==================== CALL BAR (HOMEPAGE) ====================
-     The bar slides in as the "Every Dental Treatment, Under One Roof" heading clears the
-     bottom of the screen, so the opening photo stays clean. On a phone held sideways the
+     The bar slides in as the first section comes into view: its small label ("Complete Dental
+     Care") clears the bottom of the screen. The opening photo itself stays clean. On a phone held sideways the
      hero's own buttons can scroll away before that, and then the bar comes in at that point.
      Inner pages show the bar from the start with CSS alone. */
   (function revealCallBar() {
     const bar = document.querySelector('.landing-page .call-bar');
-    const underHeading = document.querySelector('.care-lead');
+    const sectionLabel = document.querySelector('.care-section .services-eyebrow');
     const heroButtons = document.querySelector('.hero-ctas');
     if (!bar) return;
-    if (!underHeading || !heroButtons || !('IntersectionObserver' in window)) { bar.classList.add('is-in'); return; }
-    let headingClear = false;
+    if (!sectionLabel || !heroButtons || !('IntersectionObserver' in window)) { bar.classList.add('is-in'); return; }
+    let sectionInView = false;
     let buttonsGone = false;
-    const update = () => bar.classList.toggle('is-in', headingClear || buttonsGone);
+    const update = () => bar.classList.toggle('is-in', sectionInView || buttonsGone);
     // Each area watched has no end on one side, so one fast jump down the page still counts.
-    // The text under the heading reaches the line where the bar's top edge will be
+    // The section's label reaches the line where the bar's top edge will be
     new IntersectionObserver((entries) => {
-      headingClear = entries[entries.length - 1].isIntersecting;
+      sectionInView = entries[entries.length - 1].isIntersecting;
       update();
-    }, { rootMargin: `100000px 0px -${bar.offsetHeight}px 0px` }).observe(underHeading);
+    }, { rootMargin: `100000px 0px -${bar.offsetHeight}px 0px` }).observe(sectionLabel);
     // The hero buttons pass under the header (84px)
     new IntersectionObserver((entries) => {
       buttonsGone = !entries[entries.length - 1].isIntersecting;
