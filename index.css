@@ -3959,8 +3959,7 @@ body.landing-page .contact-card {
 }
 
 /* ==========================================================================
-   MOBILE SPECIALISATIONS INFINITE-LOOP HORIZONTAL CAROUSEL & VERTICAL RHYTHM
-   Scope: Landing page only, portrait phones (<= 767px), motion-safe
+   PHONE VERTICAL RHYTHM (LANDING PAGE)
    R1: Edge/divider to eyebrow (~69px-73px)
    R2: Block to hairline divider (~40px-42px)
    R3: Continuous block-to-block gap without divider (~60px)
@@ -3981,133 +3980,16 @@ body.landing-page .contact-card {
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
-  body.landing-page .services-section {
-    min-height: auto !important;
-    height: auto !important;
-    padding: var(--space-edge-to-eyebrow, clamp(62px, 16.7vw, 69px)) 0 var(--space-specs-pb, clamp(30px, 8vw, 34px)) !important;
-    overflow: hidden !important;
-    position: relative !important;
-    background: var(--ivory) !important;
-    box-sizing: border-box !important;
-    z-index: 10;
-  }
-
   body.landing-page .services-header {
     text-align: center !important;
     margin-bottom: clamp(22px, 5vw, 30px) !important;
-    padding: 0 20px !important;
+    padding: 0 !important;
     flex-shrink: 0 !important;
   }
 
   body.landing-page .services-heading {
     font-size: clamp(1.65rem, 6.2vw, 2.1rem) !important;
     line-height: 1.15 !important;
-  }
-
-  /* Carousel Viewport Window */
-  body.landing-page .services-carousel-viewport {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    position: relative !important;
-    touch-action: pan-y !important;
-    -webkit-user-select: none !important;
-    user-select: none !important;
-  }
-
-  /* Continuously Looping Carousel Track */
-  body.landing-page .services-columns {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    width: max-content !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 16px !important;
-    gap: 16px !important;
-    touch-action: pan-y !important;
-    will-change: transform !important;
-    transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    cursor: grab !important;
-  }
-
-  body.landing-page .services-columns:active {
-    cursor: grabbing !important;
-  }
-
-  /* Hairline vertical dividers hidden on mobile */
-  body.landing-page .service-divider {
-    display: none !important;
-  }
-
-  /* Individual Specialisation Cards */
-  body.landing-page .service-item {
-    flex: 0 0 78vw !important;
-    width: 78vw !important;
-    max-width: 285px !important;
-    min-width: 230px !important;
-    box-sizing: border-box !important;
-    padding: 24px 20px 22px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    background: #FAF8F5 !important;
-    border: 1px solid var(--ivory-line) !important;
-    border-radius: 18px !important;
-    text-decoration: none !important;
-    transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease !important;
-    -webkit-tap-highlight-color: transparent !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-    transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    cursor: pointer !important;
-  }
-
-  body.landing-page .service-item:active,
-  body.landing-page .service-item:focus-visible {
-    border-color: var(--bronze) !important;
-    background: #FFFFFF !important;
-    outline: none !important;
-  }
-
-  body.landing-page .service-circle {
-    width: 64px !important;
-    height: 64px !important;
-    border-radius: 50% !important;
-    border: 1px solid rgba(46, 42, 39, 0.55) !important;
-    background: transparent !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-bottom: 14px !important;
-    flex-shrink: 0 !important;
-    transition: border-color 0.2s ease !important;
-  }
-
-  body.landing-page .service-title {
-    font-family: var(--font-serif) !important;
-    font-size: 20px !important;
-    font-weight: 500 !important;
-    color: var(--ink) !important;
-    margin-bottom: 8px !important;
-    line-height: 1.25 !important;
-    white-space: normal !important;
-  }
-
-  body.landing-page .service-desc {
-    font-family: var(--font-sans) !important;
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    color: var(--ink-soft) !important;
-    max-width: 100% !important;
-    margin: 0 !important;
   }
 
   /* Refined vertical rhythm for following section on mobile */
@@ -4118,14 +4000,6 @@ body.landing-page .contact-card {
   body.landing-page .doctor-portal-box {
     padding: 2.2rem 1.5rem !important;
     gap: 1.8rem !important;
-  }
-}
-
-/* Reduced Motion: Fallback to accessible manual scrollable layout */
-@media (max-width: 767px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
-  body.landing-page .services-carousel-viewport {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -4827,7 +4701,6 @@ body.landing-page .service-circle .treat-icon { width: 44px; height: 44px; }
 .service-process-circle .treat-icon { width: 28px; height: 28px; }
 @media (max-width: 767px) {
   .care-icon .treat-icon { width: 27px; height: 27px; }
-  body.landing-page .service-circle .treat-icon { width: 38px; height: 38px; }
 }
 @media (hover: hover) {
   .spec-card:hover .treat-icon,
@@ -4960,7 +4833,6 @@ html.menu-lock .call-bar { visibility: hidden !important; }
    Headings and introductions are held back, so the pages stay calm and never look oversized. */
 @media (max-width: 767px) {
   html { font-size: 103.125%; }
-  body.landing-page .service-desc { font-size: 16px !important; }
   body.landing-page .hero-ctas .btn-gold, body.landing-page .hero-ctas .hero-secondary-btn, .care-all-btn { font-size: 15px; letter-spacing: 0.06em; }
   .contact-card a.btn.btn-gold { font-size: clamp(13px, 3.9vw, 15px) !important; }
   /* Two-line headings sit close together instead of using the paragraph spacing */
@@ -4993,4 +4865,65 @@ html.menu-lock .call-bar { visibility: hidden !important; }
   .about-hero .about-hero-highlights { justify-content: flex-start !important; align-items: flex-start; }
   /* No section heading is larger than 28px, so the page title always leads */
   h2[style*="font-size"] { font-size: min(1.7rem, 7.4vw) !important; }
+}
+
+/* ---- Homepage on phones: Dr. Anam's specialisations ----
+   The same boxes as "Complete Dental Care" above (same size, gap, icon ring and title),
+   standing still, so all five show at once. This replaced a row that moved by itself.
+   Implants lead in one wide box: it fills the odd fifth place, and it tells this section
+   apart from the eight equal boxes above. Tablets and computers keep the open columns. */
+@media (max-width: 767px) {
+  body.landing-page .services-section { padding: 56px 20px 52px; }
+  body.landing-page .services-header { margin-bottom: 30px; }
+  body.landing-page .services-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  body.landing-page .service-item {
+    align-items: flex-start;
+    gap: 6px;
+    padding: 18px 14px;
+    text-align: left;
+    background: var(--bg-surface);
+    border: 1px solid var(--ivory-line);
+    border-radius: 14px;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  }
+  body.landing-page .service-item:active { transform: scale(0.99); border-color: var(--bronze); }
+  body.landing-page .service-item:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+  body.landing-page .service-circle {
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+    border-color: rgba(46, 42, 39, 0.35);
+  }
+  body.landing-page .service-circle .treat-icon { width: 27px; height: 27px; }
+  body.landing-page .service-title { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.2; }
+  body.landing-page .service-desc { display: none; }
+
+  /* The wide box: icon beside the words. The 10px gap lets its description fit on one
+     line from 390px up; on narrower phones it wraps into two even lines. */
+  body.landing-page .service-item:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 3px 10px;
+    padding: 18px 14px;
+  }
+  body.landing-page .service-item:first-child .service-circle { grid-row: 1 / 3; margin: 0; }
+  body.landing-page .service-item:first-child .service-title { align-self: end; }
+  body.landing-page .service-item:first-child .service-desc {
+    display: block;
+    align-self: start;
+    max-width: none;
+    margin: 0;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.landing-page .service-item:active { transform: none; }
 }
