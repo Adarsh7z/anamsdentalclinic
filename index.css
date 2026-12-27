@@ -24,11 +24,12 @@
   src: url('/assets/fonts/radio-canada-var.woff2') format('woff2');
   font-weight: 300 700; font-style: normal; font-display: swap;
 }
-/* The logo's two fonts: Marcellus for DR. ANAM'S, Jost for DENTAL (SIL Open Font Licence). They hold only
+/* The logo's two fonts (SIL Open Font Licence): Marcellus for the name on one line in the header, menu and footer;
+   Marcellus and Jost together (DENTAL) in the two-line logo on the phone welcome screen. They hold only
    the letters of the name and sit in this file, so the logo never flashes or jumps. Use them for the logo only. */
 @font-face {
   font-family: 'Dr Anam Logo Name';
-  src: url('data:font/woff2;base64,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') format('woff2');
+  src: url('data:font/woff2;base64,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') format('woff2');
 }
 @font-face {
   font-family: 'Dr Anam Logo Dental';
@@ -100,7 +101,6 @@
   --font-serif: 'Libre Caslon Site', 'Libre Caslon Fallback', Georgia, serif;
   --font-sans: 'Radio Canada', 'Radio Canada Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-logo-name: 'Dr Anam Logo Name', var(--font-serif);
-  --font-logo-dental: 'Dr Anam Logo Dental', var(--font-sans);
   --font-montserrat: var(--font-sans);
   --font-ui: var(--font-sans);
   --font-heading: var(--font-serif);
@@ -3015,10 +3015,6 @@ body.landing-page .landing-navbar {
   color: #F3EFEC !important;
 }
 
-.landing-navbar.scrolled .brand-line-2 {
-  color: rgba(243, 239, 236, 0.65) !important;
-}
-
 .landing-navbar.scrolled .landing-nav-links a {
   color: #F3EFEC !important;
 }
@@ -3055,10 +3051,11 @@ body.landing-page .landing-navbar {
   text-decoration: none;
 }
 
-/* The logo (December 2026): 3D tooth, DR. ANAM'S, DENTAL. The tooth is one picture for dark and ivory headers. */
+/* The logo (December 2026): 3D tooth and the clinic's name on one line, all in Marcellus.
+   The tooth is one picture for dark and ivory headers. */
 .nav-tooth-icon {
-  width: 38px;
-  height: 62px;
+  width: 29px;
+  height: 48px;
   flex-shrink: 0;
 }
 
@@ -3069,22 +3066,13 @@ body.landing-page .landing-navbar {
 
 .brand-line-1 {
   font-family: var(--font-logo-name);
-  font-size: 24px;
+  font-size: clamp(20px, 1.5vw, 24px);
   font-weight: 400;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   -webkit-text-stroke: 0.0145em currentColor;
   color: var(--ivory);
   line-height: 0.7;
-}
-
-.brand-line-1 span {
-  display: block;
-  margin-top: 0.58em;
-  font-family: var(--font-logo-dental);
-  font-size: 0.72em;
-  letter-spacing: 0.33em;
-  -webkit-text-stroke: 0;
 }
 
 .brand-line-2 {
@@ -3203,10 +3191,6 @@ body.landing-page .landing-navbar {
 
 .landing-navbar.navbar-ivory .brand-line-1 {
   color: var(--ink);
-}
-
-.landing-navbar.navbar-ivory .brand-line-2 {
-  color: var(--ink-soft);
 }
 
 .landing-navbar.navbar-ivory .landing-nav-links a {
@@ -3949,15 +3933,6 @@ body.landing-page .contact-card {
 
   .landing-brand {
     gap: 10px !important;
-  }
-
-  .nav-tooth-icon {
-    width: 33px;
-    height: 54px;
-  }
-
-  .landing-brand .brand-line-1 {
-    font-size: 23px;
   }
 
   .landing-brand .brand-line-2 {
@@ -4939,4 +4914,24 @@ html.menu-lock .call-bar { visibility: hidden !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.landing-page .service-item:active { transform: none; }
+}
+
+/* ---- Smaller top bar on phones (27 December 2026) ----
+   The clinic's name is one line now, so the bar can be lower: 56px, before and after scrolling (it was 76px,
+   and 84px after scrolling). Only the top bar and the open menu: the footer logo keeps its size.
+   The space above the content and the landing offsets below shrink by what the bar lost. */
+@media (max-width: 768px) {
+  .landing-navbar,
+  .landing-navbar.scrolled { height: 56px !important; }
+  .landing-navbar .nav-tooth-icon,
+  .menu-overlay-header .nav-tooth-icon { width: 22px; height: 36px; }
+  .landing-navbar .brand-line-1,
+  .menu-overlay-header .brand-line-1 { font-size: clamp(17px, 5.1vw, 20px); }
+  body.subpage section.subpage-hero,
+  body.subpage .about-hero { padding-top: 84px !important; }
+  .service-main-content [id],
+  .about-page #leadership { scroll-margin-top: 136px; }
+  .service-main-content li[id],
+  .service-main-content p [id] { scroll-margin-top: max(136px, 30vh); }
+  .about-page section[id] { scroll-margin-top: 64px; }
 }
