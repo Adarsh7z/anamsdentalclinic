@@ -52,9 +52,9 @@
     '.welcome-mask{overflow:hidden;display:block;padding:8px 16px;margin:-8px -16px}' +
     '.welcome-icon-mask{padding:4px 16px;margin:-4px -16px}' +
     '.welcome-line{display:block;line-height:1.08;transform:translate3d(0,120%,0);opacity:0;will-change:transform,opacity}' +
-    '.welcome-tooth-icon{width:clamp(42px,12vw,52px);height:clamp(48px,14vw,60px);display:block;margin:0 auto clamp(.85rem,2.2vh,1.35rem);filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}' +
+    '.welcome-tooth-icon{width:auto;height:clamp(62px,18vw,78px);display:block;margin:0 auto clamp(.85rem,2.2vh,1.35rem);filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}' +
     '.welcome-eyebrow{font-family:"Radio Canada",sans-serif;font-weight:400;font-size:clamp(.95rem,3.8vw,1.15rem);letter-spacing:.12em;color:rgba(243,239,236,.72);margin-bottom:.45rem}' +
-    '.welcome-name{font-family:"Libre Caslon Site",Georgia,serif;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#FFF;font-size:clamp(1.85rem,8.2vw,2.85rem);line-height:1.08}';
+    '.welcome-name{font-family:"Libre Caslon Site",Georgia,serif;font-weight:400;color:#F3EFEC;font-size:clamp(2rem,8.8vw,3.05rem);line-height:1.08}';
 
   const styleEl = document.createElement('style');
   styleEl.id = 'welcome-styles';
@@ -70,9 +70,10 @@
     '<div id="welcome-text">' +
       '<div class="welcome-mask welcome-icon-mask">' +
         '<div class="welcome-line">' +
-          '<svg class="welcome-tooth-icon" viewBox="0 0 38 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-            '<path d="M19 5.5C14.5 3 7.5 5 7.5 13C7.5 19.5 9.5 25 11.5 31C13 35.5 15.5 38.5 17 38.5C18.5 38.5 18 31 19 28C20 31 19.5 38.5 21 38.5C22.5 38.5 25 35.5 26.5 31C28.5 25 30.5 19.5 30.5 13C30.5 5 23.5 3 19 5.5Z" stroke="#F3EFEC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M13 14C15 16 17 16.8 19 16.8C21 16.8 23 16 25 14" stroke="#F3EFEC" stroke-width="1.3" stroke-linecap="round"/>' +
+          '<svg class="welcome-tooth-icon" viewBox="0 0 690 1006" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<path fill="#F3EFEC" d="M348 73C412 73 463 19 532 21C620 24 693 118 679 252C670 336 629 425 605 507C583 583 573 662 563 740C553 816 544 896 534 973C532 985 522 994 509 994C499 994 490 987 487 977C467 916 449 854 428 793C405 727 379 663 361 596C359 591 354 587 349 587C344 587 339 590 338 595C318 661 299 727 284 794C270 854 259 914 247 975C245 986 234 994 223 994C212 994 202 986 200 975C183 895 165 814 148 734C131 655 113 577 88 501C61 420 19 324 11 238C-2 99 76 7 164 9C234 11 280 73 348 73Z"/>' +
+            '<path fill="#D2C9C0" d="M355 585C357 583 359 581 361 579C441 493 523 398 523 281C523 181 441 129 349 83L349 73C379 73 407 60 435 48C465 34 496 20 532 21C620 24 693 118 679 252C670 336 629 425 605 507C583 583 573 662 563 740C553 816 544 896 534 973C532 985 522 994 509 994C499 994 490 987 487 977C467 916 449 854 428 793C405 727 379 663 361 596C360 594 359 591 357 590Z"/>' +
+            '<path fill="#A18667" fill-rule="evenodd" d="M348 67C412 67 463 14 532 15C623 17 700 115 685 253C676 337 635 426 611 509C589 585 579 663 569 741C559 817 550 897 540 974C538 989 525 1001 509 1000C496 1000 486 991 482 979C462 918 443 856 422 795C399 729 373 665 355 597C354 595 352 593 349 593C346 593 344 595 343 597C323 663 305 728 290 795C276 855 265 916 253 976C250 990 237 1000 222 1000C209 1000 197 990 194 976C177 896 160 815 142 735C125 656 107 579 82 503C55 421 13 326 5 239C-9 95 73 -1 164 3C234 6 280 67 348 67ZM348 102C400 102 445 63 501 71C562 81 619 147 601 278C593 341 567 425 551 492C533 572 524 653 519 735C514 812 513 889 509 966C509 967 508 968 507 968C506 968 505 968 505 967C486 907 467 846 447 786C424 721 398 657 380 591C376 576 363 566 348 566C334 566 321 576 317 589C297 656 266 718 249 786C234 845 231 906 222 966C222 967 221 968 220 968C219 968 218 967 218 966C201 888 185 808 167 729C150 650 133 571 107 495C80 416 38 320 31 237C20 112 86 31 163 32C235 32 278 102 348 102Z"/>' +
           '</svg>' +
         '</div>' +
       '</div>' +
