@@ -2999,9 +2999,8 @@ body.landing-page .landing-navbar {
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25) !important;
 }
 
-.landing-navbar.scrolled .nav-tooth-icon {
-  --tooth-body: var(--ivory) !important;
-  --tooth-line: var(--bronze) !important;
+.landing-navbar.scrolled .nav-tooth-icon path {
+  stroke: #F3EFEC !important;
 }
 
 .landing-navbar.scrolled .brand-line-1 {
@@ -3048,18 +3047,11 @@ body.landing-page .landing-navbar {
   text-decoration: none;
 }
 
-/* The logo (27 December 2026). On dark: ivory tooth, bronze line. On ivory: white tooth, ink line. */
 .nav-tooth-icon {
-  --tooth-body: var(--ivory);
-  --tooth-line: var(--bronze);
-  width: 37px;
-  height: 54px;
+  width: 38px;
+  height: 44px;
   flex-shrink: 0;
 }
-
-.tooth-body { fill: var(--tooth-body); }
-.tooth-shade { fill: #D2C9C0; }
-.tooth-line { fill: var(--tooth-line); }
 
 .brand-wordmark {
   display: flex;
@@ -3067,21 +3059,24 @@ body.landing-page .landing-navbar {
 }
 
 .brand-line-1 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 1.75vw, 1.5625rem);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ivory);
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 .brand-line-2 {
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: rgba(243, 239, 236, 0.80);
   line-height: 1.4;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .landing-nav-links {
@@ -3187,9 +3182,8 @@ body.landing-page .landing-navbar {
   border-bottom: 1px solid var(--ivory-line);
 }
 
-.landing-navbar.navbar-ivory .nav-tooth-icon {
-  --tooth-body: #FFFFFF;
-  --tooth-line: var(--ink);
+.landing-navbar.navbar-ivory .nav-tooth-icon path {
+  stroke: var(--ink);
 }
 
 .landing-navbar.navbar-ivory .brand-line-1 {
@@ -3942,18 +3936,9 @@ body.landing-page .contact-card {
     gap: 10px !important;
   }
 
-  .nav-tooth-icon {
-    width: 29.5px;
-    height: 43px;
-  }
-
   .landing-brand .brand-line-1 {
-    font-size: 1.25rem !important;
-  }
-
-  .landing-brand .brand-line-2 {
-    font-size: 12.5px;
-    margin-top: 3px;
+    font-size: clamp(0.85rem, 4.5vw, 1.05rem) !important;
+    letter-spacing: 0.08em !important;
   }
 
   /* Subpage & Container Horizontal Containment */
@@ -4227,6 +4212,17 @@ body.landing-page .contact-card {
 }
 @media (max-width: 1100px) {
   .landing-nav-links { display: none !important; }
+}
+
+/* The logo subtitle ("Prosthodontics & Implants") is longer than the old
+   "Dental Clinic", so tighten its spacing on phones to clear the menu button */
+@media (max-width: 767px) {
+  .landing-navbar .brand-line-2,
+  .menu-overlay-header .brand-line-2 { letter-spacing: 0.2em; }
+}
+@media (max-width: 400px) {
+  .landing-navbar .brand-line-2,
+  .menu-overlay-header .brand-line-2 { letter-spacing: 0.12em; font-size: 12px; }
 }
 
 /* ==================== 2026-11 COMPLETE DENTAL CARE ==================== */
@@ -4528,8 +4524,8 @@ picture > source { display: none; }
 }
 
 /* ---- Footer ---- */
-.footer .landing-brand { margin: 0 !important; }
-.footer .brand-line-2 { white-space: nowrap; }
+.footer .landing-brand { margin: 0 0 0 -6px !important; }
+.footer .brand-line-2 { letter-spacing: 0.04em; white-space: nowrap; }
 @media (max-width: 340px) { .footer .brand-line-2 { white-space: normal; } }
 .footer .footer-desc { margin-top: 1.25rem; }
 .footer .footer-doctor-card {
@@ -4619,6 +4615,7 @@ picture > source { display: none; }
   /* Footer: lists in two columns, tighter gaps, everything still there */
   .footer { padding-top: 44px !important; }
   .footer-grid { gap: 1.9rem; margin-bottom: 0; }
+  .footer .brand-line-2 { font-size: 12px; letter-spacing: 0; }
   .footer .footer-desc { max-width: none; margin: 1rem 0 1.25rem !important; font-size: 1rem !important; line-height: 1.6 !important; }
   .footer .footer-doctor-card { margin-top: 0; }
   .footer .footer-col h4 { margin-bottom: 0.55rem !important; }
@@ -4690,7 +4687,7 @@ picture > source { display: none; }
 .nowrap a[href^="tel:"] { color: var(--bronze-text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- Treatment icons ----
-   One set of line teeth: dark line = the tooth, bronze = the part
+   One set, drawn from the tooth in the logo: dark line = the tooth, bronze = the part
    being treated. All twelve live in /assets/treatment-icons.svg. If that file changes,
    raise its ?v= number on every page. */
 .treat-icon { display: block; width: 36px; height: 36px; flex-shrink: 0; overflow: visible; }
