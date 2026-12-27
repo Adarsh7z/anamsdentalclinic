@@ -71,7 +71,7 @@
     '<div id="welcome-text">' +
       '<div class="welcome-mask welcome-icon-mask">' +
         '<div class="welcome-line">' +
-          '<img class="welcome-tooth-icon" src="/assets/logo-tooth-310.webp" width="191" height="310" alt="">' +
+          '<img class="welcome-tooth-icon" src="/assets/logo-tooth-310.webp" width="191" height="310" alt="" onerror="this.style.visibility=\'hidden\'">' +
         '</div>' +
       '</div>' +
       '<div class="welcome-mask"><span class="welcome-line welcome-eyebrow">Welcome to</span></div>' +
