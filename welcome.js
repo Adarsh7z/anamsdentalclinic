@@ -52,9 +52,10 @@
     '.welcome-mask{overflow:hidden;display:block;padding:8px 16px;margin:-8px -16px}' +
     '.welcome-icon-mask{padding:4px 16px;margin:-4px -16px}' +
     '.welcome-line{display:block;line-height:1.08;transform:translate3d(0,120%,0);opacity:0;will-change:transform,opacity}' +
-    '.welcome-tooth-icon{width:clamp(42px,12vw,52px);height:clamp(48px,14vw,60px);display:block;margin:0 auto clamp(.85rem,2.2vh,1.35rem);filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}' +
+    '.welcome-tooth-icon{width:auto;height:clamp(88px,26vw,112px);display:block;margin:0 auto clamp(1.1rem,2.8vh,1.7rem)}' +
     '.welcome-eyebrow{font-family:"Radio Canada",sans-serif;font-weight:400;font-size:clamp(.95rem,3.8vw,1.15rem);letter-spacing:.12em;color:rgba(243,239,236,.72);margin-bottom:.45rem}' +
-    '.welcome-name{font-family:"Libre Caslon Site",Georgia,serif;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#FFF;font-size:clamp(1.85rem,8.2vw,2.85rem);line-height:1.08}';
+    '.welcome-name{font-family:"Dr Anam Logo Name",Georgia,serif;font-weight:400;letter-spacing:.07em;text-indent:.07em;-webkit-text-stroke:.0145em currentColor;text-transform:uppercase;color:#F3EFEC;font-size:clamp(1.85rem,8.6vw,2.85rem);line-height:.7;margin-top:.6rem}' +
+    '.welcome-dental{font-family:"Dr Anam Logo Dental",sans-serif;font-size:clamp(1.33rem,6.19vw,2.05rem);letter-spacing:.33em;text-indent:.33em;-webkit-text-stroke:0;margin-top:.58em}';
 
   const styleEl = document.createElement('style');
   styleEl.id = 'welcome-styles';
@@ -70,15 +71,12 @@
     '<div id="welcome-text">' +
       '<div class="welcome-mask welcome-icon-mask">' +
         '<div class="welcome-line">' +
-          '<svg class="welcome-tooth-icon" viewBox="0 0 38 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-            '<path d="M19 5.5C14.5 3 7.5 5 7.5 13C7.5 19.5 9.5 25 11.5 31C13 35.5 15.5 38.5 17 38.5C18.5 38.5 18 31 19 28C20 31 19.5 38.5 21 38.5C22.5 38.5 25 35.5 26.5 31C28.5 25 30.5 19.5 30.5 13C30.5 5 23.5 3 19 5.5Z" stroke="#F3EFEC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M13 14C15 16 17 16.8 19 16.8C21 16.8 23 16 25 14" stroke="#F3EFEC" stroke-width="1.3" stroke-linecap="round"/>' +
-          '</svg>' +
+          '<img class="welcome-tooth-icon" src="/assets/logo-tooth-310.webp" width="191" height="310" alt="" onerror="this.style.visibility=\'hidden\'">' +
         '</div>' +
       '</div>' +
       '<div class="welcome-mask"><span class="welcome-line welcome-eyebrow">Welcome to</span></div>' +
       '<div class="welcome-mask"><span class="welcome-line welcome-name">' + brandName + '</span></div>' +
-      '<div class="welcome-mask"><span class="welcome-line welcome-name">Dental</span></div>' +
+      '<div class="welcome-mask"><span class="welcome-line welcome-name welcome-dental">Dental</span></div>' +
     '</div>';
 
   const root = document.documentElement;
@@ -115,7 +113,7 @@
   // 4. Waiting & Timeline
   function waitForFont() {
     return (document.fonts && document.fonts.load)
-      ? Promise.race([document.fonts.load('500 1rem "Libre Caslon Site"'), new Promise((r) => setTimeout(r, FONT_WAIT_MS))])
+      ? Promise.race([Promise.all([document.fonts.load('1rem "Dr Anam Logo Name"'), overlay.querySelector('.welcome-tooth-icon').decode().catch(() => {})]), new Promise((r) => setTimeout(r, FONT_WAIT_MS))])
       : Promise.resolve();
   }
 

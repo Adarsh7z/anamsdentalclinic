@@ -24,6 +24,16 @@
   src: url('/assets/fonts/radio-canada-var.woff2') format('woff2');
   font-weight: 300 700; font-style: normal; font-display: swap;
 }
+/* The logo's two fonts: Marcellus for DR. ANAM'S, Jost for DENTAL (SIL Open Font Licence). They hold only
+   the letters of the name and sit in this file, so the logo never flashes or jumps. Use them for the logo only. */
+@font-face {
+  font-family: 'Dr Anam Logo Name';
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+@font-face {
+  font-family: 'Dr Anam Logo Dental';
+  src: url('data:font/woff2;base64,d09GMgABAAAAAAOgAA4AAAAAB0gAAANMAAO1wwAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgQ4cMAZgAFwRCAqCRIICATYCJAMgCxIABCAFhSwHIBv/BUiuB2xDpKH1D5FoomQ27LG34ktKqPMkvr62vyOC+v3Qvfs/CIqoxA4tAEtg1ag0QseYTo0hUkAaSDig99fc2ysQryqRJID96QZ4kk0RVB3iHQt5jeyNByKJ6nj4vL39Zl2QeIITToPChMo4aQWWabyU7P6uqsfkCvEqTvGcxc2duCZvrU87//vzIU8oor95UZTJM+r0CmuQ5L1NIcOO1RZIVIQTCRnStacItANSCE1CoNWUXM6lqqED/DdMVfBXw58RtRJDBU+eJdUSoVma4IoVSrioKPNAjLSbwogArjRsDE6NAgUKCQChSZ2GwGUyuQSHLteJBPG2WPHbAFBHmXMiN/LIIwC2txVjhtzUD4ATzHduTwV3jekIG7JRROU3uc0YZyQq9HMR6OdqC9CpWWo0plSlBk06WiExK/4vH8q9cqdcKgQs6YVI3eXmBaAbaMMe4DIANYCUaiFE9naNzPWM7p6e3X5dvt2d0NmLvE939Onax21w7cn7mHv3rrUV2s63L9+6+ebFmwE5OPm6EMVZ3sfVD7sGwm3cmY06F5LkPmOZDx7r+i0j+Pz28wcX/4x7Pu/D8U/z32u3o9qrtuNCvtLVdyhKfQdtW3l7cj3nwMD3SevXk+x7CV1tBk7O6vglhc81qo2tAfas/XrMHo3YoqJe/vj67MOf10tqLHcqlysvxv+BzZxQXQ+W3HJ5uqvgb+5cvsLruWYA3w7dWIVs5aP4jEYJgnygGjnLuCsAAM3pFzGBfDm2nVEO7PSTLwIbwx2awGZDXMuEe1GTY1xE9gJu00NhgdtQ6vSiuF5Bjca8hjoS8n+zTutiRDmNbpJBwOFRSK5ssiMdUwpx1tGY619rYdCICAaFlLJQPI3BhCTjUZTOlCdLFo6A4lkcMjE0iiwC1SjCRBksDErgICMyUJN0RNZ2IEUFN1JKhSnnaKDhaJAKhIrCZG0IjkWGGTIJSjAVnR14gnW4irawI+0dhVWOq6AEYjllAkYeayJGIdY3Ig0IxSMlvFYDpJnOT1UvbVChpCu7wGkSaADnyCSh+5l3SwwNwsZgAhl2DkXG3YYRDHCp1t5L5UGnESFsYs4erKNMmTZgWeYpm5+TpVmVBpnRReVVWAMAAA==') format('woff2');
+}
 /* While the fonts load, the stand-in fonts take up the same room as the real ones,
    so text does not wrap differently and then jump. Only seen for a moment. */
 @font-face {
@@ -89,6 +99,8 @@
   /* Typography */
   --font-serif: 'Libre Caslon Site', 'Libre Caslon Fallback', Georgia, serif;
   --font-sans: 'Radio Canada', 'Radio Canada Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-logo-name: 'Dr Anam Logo Name', var(--font-serif);
+  --font-logo-dental: 'Dr Anam Logo Dental', var(--font-sans);
   --font-montserrat: var(--font-sans);
   --font-ui: var(--font-sans);
   --font-heading: var(--font-serif);
@@ -2999,10 +3011,6 @@ body.landing-page .landing-navbar {
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25) !important;
 }
 
-.landing-navbar.scrolled .nav-tooth-icon path {
-  stroke: #F3EFEC !important;
-}
-
 .landing-navbar.scrolled .brand-line-1 {
   color: #F3EFEC !important;
 }
@@ -3047,9 +3055,10 @@ body.landing-page .landing-navbar {
   text-decoration: none;
 }
 
+/* The logo (December 2026): 3D tooth, DR. ANAM'S, DENTAL. The tooth is one picture for dark and ivory headers. */
 .nav-tooth-icon {
   width: 38px;
-  height: 44px;
+  height: 62px;
   flex-shrink: 0;
 }
 
@@ -3059,24 +3068,34 @@ body.landing-page .landing-navbar {
 }
 
 .brand-line-1 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-logo-name);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  -webkit-text-stroke: 0.0145em currentColor;
   color: var(--ivory);
-  line-height: 1.1;
+  line-height: 0.7;
+}
+
+.brand-line-1 span {
+  display: block;
+  margin-top: 0.58em;
+  font-family: var(--font-logo-dental);
+  font-size: 0.72em;
+  letter-spacing: 0.33em;
+  -webkit-text-stroke: 0;
 }
 
 .brand-line-2 {
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: rgba(243, 239, 236, 0.80);
-  line-height: 1.4;
-  margin-top: 3px;
+  line-height: 0.72;
+  margin-top: 11px;
 }
 
 .landing-nav-links {
@@ -3180,10 +3199,6 @@ body.landing-page .landing-navbar {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--ivory-line);
-}
-
-.landing-navbar.navbar-ivory .nav-tooth-icon path {
-  stroke: var(--ink);
 }
 
 .landing-navbar.navbar-ivory .brand-line-1 {
@@ -3936,9 +3951,18 @@ body.landing-page .contact-card {
     gap: 10px !important;
   }
 
+  .nav-tooth-icon {
+    width: 33px;
+    height: 54px;
+  }
+
   .landing-brand .brand-line-1 {
-    font-size: clamp(0.85rem, 4.5vw, 1.05rem) !important;
-    letter-spacing: 0.08em !important;
+    font-size: 23px;
+  }
+
+  .landing-brand .brand-line-2 {
+    margin-top: 8px;
+    letter-spacing: -0.01em;
   }
 
   /* Subpage & Container Horizontal Containment */
@@ -4212,17 +4236,6 @@ body.landing-page .contact-card {
 }
 @media (max-width: 1100px) {
   .landing-nav-links { display: none !important; }
-}
-
-/* The logo subtitle ("Prosthodontics & Implants") is longer than the old
-   "Dental Clinic", so tighten its spacing on phones to clear the menu button */
-@media (max-width: 767px) {
-  .landing-navbar .brand-line-2,
-  .menu-overlay-header .brand-line-2 { letter-spacing: 0.2em; }
-}
-@media (max-width: 400px) {
-  .landing-navbar .brand-line-2,
-  .menu-overlay-header .brand-line-2 { letter-spacing: 0.12em; font-size: 12px; }
 }
 
 /* ==================== 2026-11 COMPLETE DENTAL CARE ==================== */
@@ -4524,9 +4537,9 @@ picture > source { display: none; }
 }
 
 /* ---- Footer ---- */
-.footer .landing-brand { margin: 0 0 0 -6px !important; }
+.footer .landing-brand { margin: 0 !important; }
 .footer .brand-line-2 { letter-spacing: 0.04em; white-space: nowrap; }
-@media (max-width: 340px) { .footer .brand-line-2 { white-space: normal; } }
+@media (max-width: 340px) { .footer .brand-line-2 { white-space: normal; line-height: 1.35; } }
 .footer .footer-desc { margin-top: 1.25rem; }
 .footer .footer-doctor-card {
   gap: 0.9rem;
@@ -4687,7 +4700,7 @@ picture > source { display: none; }
 .nowrap a[href^="tel:"] { color: var(--bronze-text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- Treatment icons ----
-   One set, drawn from the tooth in the logo: dark line = the tooth, bronze = the part
+   One set of line teeth: dark line = the tooth, bronze = the part
    being treated. All twelve live in /assets/treatment-icons.svg. If that file changes,
    raise its ?v= number on every page. */
 .treat-icon { display: block; width: 36px; height: 36px; flex-shrink: 0; overflow: visible; }
