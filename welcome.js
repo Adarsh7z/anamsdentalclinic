@@ -52,7 +52,7 @@
     '.welcome-mask{overflow:hidden;display:block;padding:8px 16px;margin:-8px -16px}' +
     '.welcome-icon-mask{padding:4px 16px;margin:-4px -16px}' +
     '.welcome-line{display:block;line-height:1.08;transform:translate3d(0,120%,0);opacity:0;will-change:transform,opacity}' +
-    '.welcome-tooth-icon{width:auto;height:clamp(88px,26vw,112px);display:block;margin:0 auto clamp(1.1rem,2.8vh,1.7rem)}' +
+    '.welcome-tooth-icon{width:auto;height:clamp(96px,28vw,124px);display:block;margin:0 auto clamp(1.1rem,2.8vh,1.7rem)}' +
     '.welcome-eyebrow{font-family:"Radio Canada",sans-serif;font-weight:400;font-size:clamp(.95rem,3.8vw,1.15rem);letter-spacing:.12em;color:rgba(243,239,236,.72);margin-bottom:.45rem}' +
     '.welcome-name{font-family:"Dr Anam Logo Name",Georgia,serif;font-weight:400;letter-spacing:.07em;text-indent:.07em;-webkit-text-stroke:.0145em currentColor;text-transform:uppercase;color:#F3EFEC;font-size:clamp(1.85rem,8.6vw,2.85rem);line-height:.7;margin-top:.6rem}' +
     '.welcome-dental{font-family:"Dr Anam Logo Dental",sans-serif;font-size:clamp(1.33rem,6.19vw,2.05rem);letter-spacing:.33em;text-indent:.33em;-webkit-text-stroke:0;margin-top:.58em}';
@@ -71,7 +71,7 @@
     '<div id="welcome-text">' +
       '<div class="welcome-mask welcome-icon-mask">' +
         '<div class="welcome-line">' +
-          '<img class="welcome-tooth-icon" src="/assets/logo-tooth-310.webp" width="191" height="310" alt="" onerror="this.style.visibility=\'hidden\'">' +
+          '<img class="welcome-tooth-icon" src="/assets/logo-mark-360.webp" width="457" height="360" alt="" onerror="this.style.visibility=\'hidden\'">' +
         '</div>' +
       '</div>' +
       '<div class="welcome-mask"><span class="welcome-line welcome-eyebrow">Welcome to</span></div>' +
