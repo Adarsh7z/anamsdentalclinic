@@ -4941,3 +4941,24 @@ html.menu-lock .call-bar { visibility: hidden !important; }
   .service-main-content p [id] { scroll-margin-top: max(136px, 30vh); }
   .about-page section[id] { scroll-margin-top: 64px; }
 }
+
+/* ---- More room for the logo in the top bar, phones only (29 December 2026) ----
+   The bar is 66px instead of 56px and the logo keeps its size: 11px above it, 9px below.
+   The spaces and landing offsets below grow by the same 10px. Tablets keep the 56px bar.
+   iPhone Safari paints the strip behind the clock #11100C, so the hero photo starts in that
+   colour and fades in; otherwise a hard edge shows right above the tooth. */
+@media (max-width: 600px) {
+  .landing-navbar,
+  .landing-navbar.scrolled { height: 66px !important; padding-top: 2px !important; }
+  body.subpage section.subpage-hero,
+  body.subpage .about-hero { padding-top: 94px !important; }
+  .service-main-content [id],
+  .about-page #leadership { scroll-margin-top: 146px; }
+  .service-main-content li[id],
+  .service-main-content p [id] { scroll-margin-top: max(146px, 30vh); }
+  .about-page section[id] { scroll-margin-top: 74px; }
+  body.landing-page { background-color: #11100C; }
+  body.landing-page .hero-overlay-top {
+    background: linear-gradient(180deg, #11100C 0, rgba(17,16,12,.82) 34px, rgba(17,16,12,.42) 96px, rgba(17,16,12,0) 24%);
+  }
+}
