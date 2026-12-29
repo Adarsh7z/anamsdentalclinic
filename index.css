@@ -4979,3 +4979,60 @@ html.menu-lock .call-bar { visibility: hidden !important; }
   .contact-card { gap: 0.8rem !important; padding: 1.25rem 0.9rem !important; }
   .contact-card a.btn.btn-gold { letter-spacing: 0 !important; }
 }
+
+/* ---- Enlarged text on narrow phones (30 December 2026) ----
+   "em" here follows the reader's own text size, so this block only starts when text is
+   enlarged on a small screen. At the normal size a 320px phone is 20em wide and nothing changes.
+   Words wrap, headings stop growing at the screen edge, and pairs of columns become one. */
+@media (max-width: 19em) {
+  h1, h2, h3, h4, p, li, a, span, strong, button { overflow-wrap: anywhere; hyphens: auto; }
+  .landing-brand *, a[href^="tel:"], a[href^="mailto:"] { hyphens: manual; }
+  body.landing-page .hero.landing-hero { height: auto !important; }
+  body.landing-page .landing-hero-content { height: auto !important; min-height: 100svh; padding-top: 88px !important; padding-bottom: 28px !important; }
+  body.landing-page .landing-hero-content .hero-title,
+  :is(.subpage-hero, .about-hero, .specs-hero) .hero-title { font-size: min(2.1rem, 12.4vw) !important; line-height: 1.12 !important; }
+  body.landing-page .landing-hero-content .hero-line { display: inline; white-space: normal; }
+  h2, h2[style*="font-size"] { font-size: min(1.7rem, 10.5vw) !important; }
+  h3, h3[style*="font-size"] { font-size: min(1.35rem, 9.4vw) !important; }
+  .care-grid,
+  body.landing-page .services-columns,
+  .footer-grid,
+  .footer .footer-links { grid-template-columns: minmax(0, 1fr) !important; }
+  .footer .footer-links { columns: auto !important; }
+  .footer .footer-col { min-width: 0; }
+  .footer .footer-col h3 { white-space: normal; font-size: min(1.2rem, 9vw) !important; letter-spacing: 0.02em; }
+  .footer .footer-doctor-card, .sidebar-doctor-badge { flex-direction: column; align-items: flex-start; }
+  .footer .footer-doctor-role { font-size: min(0.8125rem, 5.4vw) !important; letter-spacing: 0.02em !important; }
+  /* Side spacing is set in rem, so it would double with the text and squeeze the words */
+  .container { padding-left: 16px !important; padding-right: 16px !important; }
+  .service-main-content, .sidebar-card, .related-card, .spec-card, .aesthetic-box, .about-credentials,
+  .treatments-list-card, .clinic-feat-item, .reason-item, .service-process-list li { padding: 22px 16px !important; }
+  .faq-question { padding-left: 14px !important; padding-right: 14px !important; gap: 12px !important; }
+  .faq-answer { padding-left: 14px !important; padding-right: 14px !important; }
+  .reason-item, .service-process-list li { flex-direction: column; align-items: flex-start; gap: 12px !important; }
+  .spec-features li, .treatment-checklist li { gap: 12px !important; }
+  .cred-list li { padding-left: 28px !important; }
+  .contact-card { flex-direction: column; gap: 0.6rem !important; padding: 1.25rem 1rem !important; }
+  .contact-card a[href^="tel"]:not(.btn) { font-size: min(1.15rem, 9vw) !important; }
+  .call-bar-btn { font-size: min(1rem, 5.2vw); padding: 0 10px; }
+  .nowrap, .nowrap * { white-space: normal; }
+}
+
+/* ---- Homepage opening on computers (30 December 2026) ----
+   The words stand together in the lower left, level with the logo, so the space under the
+   buttons is used and the headline stays off the X-ray screen. Sizes follow the width and the
+   height of the window, so a short laptop keeps air under the top bar. Phones and tablets keep
+   their own layout. */
+@media (min-width: 993px) {
+  body.landing-page .hero.landing-hero { justify-content: flex-end !important; }
+  body.landing-page .landing-hero-content { padding: 132px 4.4vw clamp(48px, 11vh, 132px); }
+  body.landing-page .landing-hero-content .hero-title {
+    max-width: none;
+    margin-bottom: clamp(20px, 3.4vh, 36px);
+    font-size: clamp(54px, min(4.75vw, 10.6vh), 122px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  body.landing-page .landing-hero-content .hero-line { padding-bottom: 0.08em; }
+  body.landing-page .landing-hero-content .hero-subtitle { margin-bottom: clamp(30px, 5.4vh, 60px); line-height: 1.6; }
+}
