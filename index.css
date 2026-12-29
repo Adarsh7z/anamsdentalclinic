@@ -5036,3 +5036,49 @@ html.menu-lock .call-bar { visibility: hidden !important; }
   body.landing-page .landing-hero-content .hero-line { padding-bottom: 0.08em; }
   body.landing-page .landing-hero-content .hero-subtitle { margin-bottom: clamp(30px, 5.4vh, 60px); line-height: 1.6; }
 }
+
+/* ---- Phones held sideways (30 December 2026) ----
+   A sideways phone is only 320 to 440px high. Same idea as on computers: headline, text and
+   buttons together in the lower left, small enough to stay left of the X-ray screen, with both
+   buttons on the first screen. The section may grow, so enlarged text is never cut. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 992px) {
+  .landing-navbar { height: 72px !important; }
+  body.landing-page .hero.landing-hero {
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+  }
+  body.landing-page .hero-bg-img { object-position: 65% 50%; }
+  body.landing-page .hero-overlay-horizontal {
+    background: linear-gradient(90deg, rgba(17,16,12,.94) 0%, rgba(17,16,12,.84) 30%, rgba(17,16,12,.55) 50%, rgba(17,16,12,.12) 74%);
+  }
+  body.landing-page .landing-hero-content { padding: 80px 4.4vw clamp(16px, 6.5vh, 30px) !important; }
+  body.landing-page .landing-hero-content .hero-title {
+    max-width: none !important;
+    margin-bottom: 10px !important;
+    font-size: clamp(27px, min(4.3vw, 10vh), 41px) !important;
+    line-height: 1.1 !important;
+  }
+  body.landing-page .landing-hero-content .hero-subtitle {
+    max-width: 21em !important;
+    margin-bottom: 16px !important;
+    font-size: 1rem !important;
+    line-height: 1.4;
+  }
+  body.landing-page .landing-hero-content .hero-ctas {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    max-width: none !important;
+  }
+  body.landing-page .landing-hero-content .hero-ctas .btn {
+    width: auto !important;
+    min-height: 46px;
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+  }
+  /* This button crosses the chair, so it gets a dark backing */
+  body.landing-page .hero-ctas .hero-secondary-btn { background: rgba(17,16,12,.58); }
+}
