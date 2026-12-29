@@ -5185,3 +5185,31 @@ body.landing-page .hero.landing-hero::before { content: none; }
   /* This button crosses the chair, so it gets a dark backing */
   body.landing-page .hero-ctas .hero-secondary-btn { background: rgba(17,16,12,.58); }
 }
+
+/* ---- Homepage: directions button in the Clinic Location card.
+   Shown only from 993px, where the call bar (which has its own "Get directions") is hidden ---- */
+.clinic-directions { display: none; }
+@media (min-width: 993px) {
+  .clinic-directions {
+    display: inline-flex; align-items: center;
+    gap: 9px;
+    height: 42px;
+    margin-top: 1rem;
+    padding: 0 16px 0 12px;
+    border: 1px solid var(--bronze);
+    border-radius: 4px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .clinic-directions img { display: block; width: 20px; height: 20px; object-fit: contain; }
+  .clinic-directions:hover { background: var(--ivory); border-color: var(--bronze-text); }
+  .clinic-directions:active { transform: scale(0.98); }
+  .clinic-directions:focus-visible { outline: 2px solid var(--bronze-text); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .clinic-directions { transition: none; } }
