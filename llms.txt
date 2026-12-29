@@ -1,12 +1,12 @@
 # Dr. Anam's Dental
 
-> Dr. Anam's Dental is a complete dental clinic for adults and children in Bolarum, Secunderabad (Hyderabad, Telangana, India), close to Kompally and Dulapally. It is led by Dr. Chandra Sekar Anam, MDS, a prosthodontist and implantologist and Professor of Prosthodontics, with specialist dentists for each branch of dentistry.
+> Dr. Anam's Dental is a complete dental clinic for adults and children in Kompally, Hyderabad (Telangana, India). It is led by Dr. Chandra Sekar Anam, MDS, a prosthodontist and implantologist and Professor of Prosthodontics, with specialist dentists for each branch of dentistry.
 
 ## Clinic facts
 
 - Name: Dr. Anam's Dental
-- Address: 6th Floor (Unit 612), Fairmount Downtown Building, X Road, Doolapally Road, Sri Ganesh Nagar, Bolarum, Secunderabad, Hyderabad, Telangana 500100, India
-- Areas served: Bolarum, Kompally, Dulapally, Jeedimetla, Secunderabad and north Hyderabad
+- Address: Unit 612, 6th Floor, Fairmount Downtown, Doolapally Road, Kompally, Hyderabad, Telangana 500100, India
+- Area: Kompally, Hyderabad, about 4 km from Bolarum railway station
 - Phone: 040-27638169 (appointments are booked by phone)
 - Email: anamsdentalclinic@gmail.com
 - Hours: Monday to Saturday, 10:00 AM to 7:00 PM. Closed on Sunday.
@@ -40,5 +40,5 @@
 ## More
 
 - [Patient FAQs](https://anamsdentalclinic.pages.dev/faq)
-- [Dentist near Kompally](https://anamsdentalclinic.pages.dev/locations/kompally)
+- [How to find the clinic in Kompally](https://anamsdentalclinic.pages.dev/locations/kompally)
 - The clinic does not publish treatment prices online; costs are explained at the consultation.
