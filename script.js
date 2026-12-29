@@ -1,5 +1,5 @@
 /**
- * Dr. Chandra Sekar Anam, MDS - Premium Dental Clinic Logic & Mobile Performance Optimizations
+ * Dr. Chandrasekar Anam, MDS - Premium Dental Clinic Logic & Mobile Performance Optimizations
  */
 
 document.addEventListener('DOMContentLoaded', () => {
