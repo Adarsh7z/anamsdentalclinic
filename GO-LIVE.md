@@ -22,7 +22,7 @@ What is left can only be done once the domain is bought. Do the steps in order. 
    ```
 
    It changes every canonical link, share tag, schema block, the sitemap, robots.txt and llms.txt in one go.
-3. Commit, push and deploy.
+3. Commit, push and deploy. Then send the old address to the new one, so that Google does not see two copies of the site: in Cloudflare, **Bulk Redirects → Create list**, source `anamsdentalclinic.pages.dev`, target the new domain, status 301, with **Subpath matching** and **Preserve path suffix** on. Create a redirect rule that uses the list. Check that `https://anamsdentalclinic.pages.dev/about` opens the same page on the new domain.
 4. Open `https://www.your-domain.in/robots.txt` and `/sitemap.xml` and check they show the new address.
 
 ## 2. Let AI crawlers in at Cloudflare (important)
