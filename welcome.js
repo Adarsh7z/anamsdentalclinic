@@ -71,7 +71,7 @@
     '<div id="welcome-text">' +
       '<div class="welcome-mask welcome-icon-mask">' +
         '<div class="welcome-line">' +
-          '<img class="welcome-tooth-icon" src="/assets/logo-mark-360.webp" width="457" height="360" alt="" onerror="this.style.visibility=\'hidden\'">' +
+          '<img class="welcome-tooth-icon" src="/assets/logo-mark-360.webp?v=2" width="457" height="360" alt="" onerror="this.style.visibility=\'hidden\'">' +
         '</div>' +
       '</div>' +
       '<div class="welcome-mask"><span class="welcome-line welcome-eyebrow">Welcome to</span></div>' +

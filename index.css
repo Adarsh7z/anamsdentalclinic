@@ -3045,7 +3045,7 @@ body.landing-page .landing-navbar {
 }
 
 /* The logo (29 December 2026): 3D tooth with the bronze ring, which runs on as a line between DR. ANAM'S and DENTAL.
-   Tooth, ring and line are one picture for dark and ivory headers; the name is real text on top of it.
+   Tooth, ring and line are one picture (logo-ring-dark, and logo-ring-ivory for ivory headers); the name is real text on top of it.
    --logo is the size of DR. ANAM'S and everything follows it: to make the logo bigger or smaller, change only --logo. */
 .landing-brand {
   --logo: 22.2px;
@@ -3060,6 +3060,12 @@ body.landing-page .landing-navbar {
   max-width: none;
   flex-shrink: 0;
 }
+
+/* Two pictures of the same logo lie exactly on top of each other in the ivory header. The one for ivory has a fine edge
+   round the white tooth; as soon as the header turns dark, the one for dark shows instead. */
+.nav-tooth-icon.on-ivory { margin-left: calc(-10.27 * var(--logo)); }
+.landing-navbar.navbar-ivory:not(.scrolled) .nav-tooth-icon:not(.on-ivory),
+.landing-navbar.scrolled .nav-tooth-icon.on-ivory { visibility: hidden; }
 
 .brand-wordmark {
   display: flex;
