@@ -2,3 +2,8 @@
 /Deploy%20out/* / 301
 /index.backup / 301
 /index.backup.html / 301
+
+# Working notes and tools for the person who maintains the site.
+/GO-LIVE.md / 301
+/AGENTS.md / 301
+/tools/* / 301

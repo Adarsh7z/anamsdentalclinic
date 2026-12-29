@@ -775,3 +775,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.readyState !== 'complete') window.addEventListener('load', align, { once: true });
   })();
 });
+
+/* Footer year: follows the calendar, so it never needs a yearly edit */
+document.querySelectorAll('[data-year]').forEach((el) => {
+  el.textContent = Math.max(2026, new Date().getFullYear());
+});
