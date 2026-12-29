@@ -1,6 +1,6 @@
 # Dr. Anam's Dental
 
-> Dr. Anam's Dental is a complete dental clinic for adults and children in Bolarum, Secunderabad (Hyderabad, Telangana, India), close to Kompally and Dulapally. It is led by Dr. Chandra Sekar Anam, MDS, a prosthodontist and implantologist and Professor of Prosthodontics, with specialist dentists for each branch of dentistry.
+> Dr. Anam's Dental is a complete dental clinic for adults and children in Kompally, Hyderabad (Telangana, India). It is led by Dr. Chandra Sekar Anam, MDS, a prosthodontist and implantologist and Professor of Prosthodontics, with specialist dentists for each branch of dentistry.
 
 ## Clinic facts
 
@@ -40,5 +40,5 @@
 ## More
 
 - [Patient FAQs](https://anamsdentalclinic.pages.dev/faq)
-- [Dentist near Kompally](https://anamsdentalclinic.pages.dev/locations/kompally)
+- [How to find the clinic in Kompally](https://anamsdentalclinic.pages.dev/locations/kompally)
 - The clinic does not publish treatment prices online; costs are explained at the consultation.
