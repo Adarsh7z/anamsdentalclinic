@@ -63,7 +63,7 @@ Most "dentist near me" searches and AI answers read the Google Business Profile,
 1. Go to https://business.google.com and create the profile **once the clinic is open**. Google verifies the address with a postcard or a video.
 2. Use **exactly** these details everywhere, character for character:
    - Name: `Dr. Anam's Dental`
-   - Address: `6th Floor (Unit 612), Fairmount Downtown Building, X Road, Doolapally Road, Sri Ganesh Nagar, Bolarum, Secunderabad, Telangana 500100`
+   - Address: `Unit 612, 6th Floor, Fairmount Downtown, Doolapally Road, Kompally, Hyderabad, Telangana 500100`
    - Phone: `040-27638169`
    - Hours: Monday to Saturday, 10:00 AM to 7:00 PM. Closed on Sunday.
    - Website: the new domain
