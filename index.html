@@ -24,6 +24,7 @@
   
   <!-- Preload Critical Hero Image for Outstanding LCP -->
   <link rel="preload" as="image" href="assets/hero_dental_operatory.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero_wall.webp" type="image/webp" media="(min-width: 1265px) and (hover: hover) and (pointer: fine)">
 
   <!-- SEO & Schema Markup -->
   <script type="application/ld+json">
@@ -285,7 +286,7 @@
   <script src="welcome.js?v=7"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="index.css?v=18">
+  <link rel="stylesheet" href="index.css?v=19">
 </head>
 <body class="landing-page">
 
@@ -425,6 +426,27 @@
       <source srcset="assets/hero_dental_operatory.webp" type="image/webp">
       <img src="assets/hero_dental_operatory.jpg" alt="Modern dental treatment room with a patient chair" class="hero-bg-img" fetchpriority="high" loading="eager" decoding="async">
     </picture>
+    <script>
+      /* Until the photo is ready the opening stays dark, then the whole room fades in (index.css) */
+      (function (img) {
+        var room = img.parentNode;
+        var show = function () {
+          room.classList.remove('is-late');
+          if (window.matchMedia('(min-width: 993px)').matches) room.classList.add('is-lit');
+        };
+        room.addEventListener('animationend', function (e) { if (e.target === room) room.classList.remove('is-lit'); });
+        room.classList.add('is-late');
+        /* Wide computers: the wall carried on to the left is a second picture. Wait for it too, 1.5 s at most */
+        var wall = !window.matchMedia('(min-width: 1265px) and (hover: hover) and (pointer: fine)').matches ? null : new Promise(function (done) {
+          var w = new Image();
+          w.onload = w.onerror = done;
+          w.src = 'assets/hero_wall.webp';
+          setTimeout(done, 1500);
+        });
+        var ready = function () { Promise.all([img.decode ? img.decode() : null, wall]).then(show, show); };
+        if (img.complete) ready(); else { img.onload = ready; img.onerror = show; }
+      })(document.querySelector('.hero-bg-img'));
+    </script>
 
     <!-- Warm Atmospheric Overlays -->
     <div class="hero-overlay-horizontal" aria-hidden="true"></div>
@@ -752,6 +774,6 @@
     </a>
   </nav>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

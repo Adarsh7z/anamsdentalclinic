@@ -516,7 +516,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof gsap !== 'undefined' && document.body.classList.contains('landing-page')) {
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.location.hostname.includes('localhost');
 
-    if (!isReducedMotion) {
+    // Computers: the entrance is plain CSS ("Homepage entrance on computers" in index.css).
+    // The class stops it from playing again when a window or a turned tablet changes size.
+    const isComputer = window.matchMedia('(min-width: 993px)').matches;
+    const heroButtonRow = document.querySelector('.landing-hero-content .hero-ctas');
+    if (isComputer && heroButtonRow) {
+      heroButtonRow.addEventListener('animationend', (e) => {
+        if (e.target === heroButtonRow) document.body.classList.add('hero-done');
+      });
+    } else {
+      document.body.classList.add('hero-done');
+    }
+
+    if (!isReducedMotion && !isComputer) {
       const runHeroEntrance = () => {
         // 1. Hero image subtle cinematic settling (scale 1.06 to 1 over 2s)
         const heroImg = document.querySelector('.hero-bg-img');
